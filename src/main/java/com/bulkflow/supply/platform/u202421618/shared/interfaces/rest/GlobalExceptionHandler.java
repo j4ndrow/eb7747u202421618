@@ -26,4 +26,3 @@ public class GlobalExceptionHandler {
     @ExceptionHandler({OptimisticLockingFailureException.class,OptimisticLockException.class})
     public ResponseEntity<ErrorResource> handleConflict(Exception ex,Locale locale) { return error(409,"silo.conflict",locale); }
 }
-v

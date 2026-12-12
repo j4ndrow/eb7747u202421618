@@ -14,4 +14,12 @@ import org.springframework.transaction.annotation.*;
 public class DispatchOrderCreatedEventHandler {
     private final MaterialSiloRepository repository;
     @EventListener @Transactional(propagation=Propagation.MANDATORY)
+    public void on(DispatchOrderCreatedEvent event) {
+        var snapshot=repository.findById(event.siloId()).orElseThrow(() -> new SupplyException(404,"silo.notFound"));
+        var silo=snapshot.silo();
+        if (event.orderId().equals(silo.getActiveOrderId())) return;
+        DispatchEligibility.validate(silo,event.requestedQuantity());
+        silo.reserve(event.orderId(),event.requestedQuantity());
+        repository.update(snapshot);
+    }
 }

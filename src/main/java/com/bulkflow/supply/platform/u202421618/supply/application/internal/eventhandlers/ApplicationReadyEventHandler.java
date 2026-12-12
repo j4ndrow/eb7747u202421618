@@ -14,5 +14,14 @@ import java.math.BigDecimal;
 public class ApplicationReadyEventHandler {
     private final MaterialSiloRepository repository;
     @EventListener @Transactional
-
+    public void on(ApplicationReadyEvent event) {
+        if (repository.count()!=0) return;
+        seed("BF-530001","PLT01","18000","KG");
+        seed("BF-530002","PLT02","62.5","TON");
+        seed("BF-530003","PLT03","0","KG");
+        seed("BF-530004","PLT04","8750.25","KG");
+    }
+    private void seed(String code,String location,String amount,String unit) {
+        repository.insert(new MaterialSilo(null,code,location,new MaterialQuantity(new BigDecimal(amount),unit),null));
+    }
 }
