@@ -1,4 +1,4 @@
-package com.bulkflow.supply.platform.u202421618.shared.infrastructure.events;
+package com.bulkflow.supply.platform.u202421618.shared.infrastructure.i18n.configuration.events;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
