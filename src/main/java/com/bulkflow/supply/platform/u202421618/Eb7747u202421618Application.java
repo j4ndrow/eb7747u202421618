@@ -1,4 +1,4 @@
-package com.bulkflow.supply.platform.u202421618.eb7747u202421618;
+package com.bulkflow.supply.platform.u202421618;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
